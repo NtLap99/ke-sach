@@ -34,6 +34,7 @@ node_modules/
 # Local project metadata, logs and editor files
 /.openai/
 /.codex/
+/.vercel/
 .DS_Store
 *.log
 .idea/

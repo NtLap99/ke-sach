@@ -5,13 +5,15 @@
   "scripts": {
     "build": "esbuild src/library.jsx --bundle --minify --define:process.env.NODE_ENV=\\\"production\\\" --outfile=dist/library.js",
     "dev": "npm run build && node scripts/serve.cjs",
-    "test": "node verify.cjs",
+    "test": "node --test tests/catalog.test.cjs && node verify.cjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "firebase:verify": "node verify.cjs"
+    "firebase:verify": "node verify.cjs",
+    "test:api": "node --test tests/catalog.test.cjs"
   },
   "dependencies": {
     "antd": "^5.27.0",
+    "google-auth-library": "^10",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

@@ -18,6 +18,16 @@ Nếu Mầm đã chạy, lệnh sẽ in lại địa chỉ hiện tại và kế
 
 Máy chủ chỉ lắng nghe trên máy này. Lúc khởi động, máy chủ đọc danh mục từ Firestore và giữ trong bộ nhớ. Khởi động lại để tải thay đổi trên Firestore. Trang web cần máy chủ cung cấp `/catalog.json`. Mở trực tiếp `dist/index.html` hoặc chỉ đăng thư mục `dist` lên hosting tĩnh sẽ thiếu dữ liệu.
 
+## Triển khai trên Vercel
+
+`vercel.json` đặt thư mục đầu ra là `dist` và chuyển yêu cầu `/catalog.json` đến hàm `api/catalog.js`. Mật khẩu bảo vệ danh mục và nội dung bài. Ảnh trong `dist/art` vẫn được phục vụ công khai. Máy chủ chạy bằng `pnpm dev` tiếp tục dùng Firebase CLI trên máy.
+
+1. Dùng tài khoản dịch vụ riêng của dự án `ke-sach-c1d95` với [quyền đọc Cloud Datastore Viewer](https://docs.cloud.google.com/firestore/native/docs/security/iam) (`roles/datastore.viewer`). Tài khoản này có thể đọc các tài liệu trong cơ sở dữ liệu. API chỉ truy vấn danh mục và dữ liệu bổ sung đã định sẵn.
+2. Trong **Settings → Environment Variables** của dự án Vercel, thêm hai [biến bí mật](https://vercel.com/docs/environment-variables/sensitive-environment-variables) cho Production. Đặt `LIBRARY_PASSWORD` thành mật khẩu riêng, dài và ngẫu nhiên. Đặt `FIREBASE_SERVICE_ACCOUNT_JSON` thành toàn bộ JSON khoá của tài khoản dịch vụ, giữ nguyên các ký tự xuống dòng đã mã hoá trong trường `private_key`. Giữ cả hai giá trị ngoài Git và mã trình duyệt.
+3. Redeploy sau khi lưu hoặc thay đổi biến. Chỉ cấu hình Preview nếu muốn dùng bản xem trước với mã nguồn đáng tin cậy. Mở trang, nhập mật khẩu và kiểm tra một bài đọc.
+
+Khi thiếu biến, API trả về `503`. Khi chưa nhập hoặc nhập sai mật khẩu, API trả về `401`. Lỗi đọc Firestore trả về `502`. Máy chủ kiểm tra mật khẩu mỗi lần yêu cầu và giữ danh mục trong bộ nhớ tối đa 5 phút mỗi phiên bản hàm. Ứng dụng yêu cầu nhập lại mật khẩu khi tải lại trang.
+
 ## Dữ liệu
 
 - Danh mục nằm ở `catalogs/9126ed4411927ee6b034` trong Cloud Firestore mặc định. Mỗi tài liệu trong bộ sưu tập con `books` là một bài.

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/catalog.js": { "includeFiles": ".firebaserc" }
+  },
+  "rewrites": [{ "source": "/catalog.json", "destination": "/api/catalog" }]
+}

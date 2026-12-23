@@ -1,0 +1,315 @@
+.bookname {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 9% 5% 20%;
+  font: 800 clamp(1.23rem, 2vw, 1.75rem)/1.08 var(--round);
+  letter-spacing: -0.02em;
+  color: #fffbdb;
+  text-shadow: 0 2px 4px #211400b0;
+  background: linear-gradient(#152318b8, #17233880 50%, transparent);
+  text-wrap: balance;
+}
+.cover:has(.bookname) img {
+  object-fit: cover;
+}
+.quicklisten {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  height: 37px;
+  gap: 5px;
+  background: #fffef5f5;
+  box-shadow: 0 3px 6px #0002;
+  color: #145940;
+  padding: 0 11px;
+  font-size: 0.86rem;
+  border-radius: 22px;
+}
+.quicklisten:hover,
+.tools [data-speak] {
+  background: var(--green);
+  color: white;
+}
+.quicklisten .ico {
+  width: 17px;
+}
+.tools [data-speak][aria-pressed="true"] {
+  background: #a33f24;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 800;
+}
+.opt select {
+  max-width: 58%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  appearance: auto;
+}
+#popup .example {
+  margin: 10px 0;
+}
+#popup .motion-setting {
+  padding: 9px 0;
+}
+.spoken {
+  background: #ffdf86;
+  color: #362c15;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 5px;
+}
+#reader[data-mode="cream"] :is(.text, .scene, .spread) {
+  background-color: #fff1ce;
+  background-image: linear-gradient(
+    90deg,
+    #b091551f,
+    transparent 9%,
+    transparent 94%,
+    #be8f3c17
+  );
+}
+#reader[data-mode="night"],
+#reader[data-mode="night"]
+  :is(.tools, .paging, .text, .scene, .spread, .reader-body) {
+  background: #1c2a36;
+  color: #f8edda;
+  border-color: #364756;
+}
+#reader[data-mode="night"] :is(h2, .story) {
+  color: #ffefd8;
+}
+#reader[data-mode="night"] .label {
+  color: #94dbb4;
+}
+#reader[data-mode="night"] :is(.secondary, .round) {
+  color: #204131;
+}
+#reader[data-mode="night"] [data-speak] {
+  color: white;
+}
+#reader[data-mode="night"] .art-frame {
+  filter: brightness(0.8);
+}
+.nextbook {
+  padding: 12px 18px;
+  text-align: left;
+}
+@media (max-width: 760px) {
+  .tools .secondary[data-speak] {
+    width: auto;
+    padding-inline: 12px;
+  }
+  .tools .secondary[data-speak] span {
+    display: inline;
+    font-size: 0.9rem;
+  }
+  .quicklisten {
+    bottom: 7px;
+    left: 6px;
+    padding: 0 8px;
+    height: 34px;
+    font-size: 0.78rem;
+  }
+  .bookname {
+    font-size: 1.27rem;
+  }
+}
+@media (max-width: 370px) {
+  .quicklisten {
+    width: 34px;
+    font-size: 0;
+    gap: 0;
+  }
+  .tools .secondary[data-speak] {
+    padding: 0 7px;
+  }
+  .bookname {
+    font-size: 1.1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-motion) .section-link:hover img {
+    animation: bob 1.6s ease-in-out infinite alternate;
+  }
+  .rain i {
+    top: -10%;
+    height: 18px;
+    width: 2px;
+    box-shadow: none;
+    background: linear-gradient(transparent, #e0f5ff);
+    animation: shower 1.35s linear var(--delay) infinite;
+  }
+  .water i {
+    animation: rise 6s linear var(--delay) infinite;
+  }
+  .garden i:nth-child(3n) {
+    animation: fall 9s ease-in-out var(--delay) infinite;
+  }
+  .stars i:nth-child(5n) {
+    width: 42px;
+    height: 2px;
+    background: linear-gradient(90deg, #fff, transparent);
+    box-shadow: none;
+    animation: shoot 7s ease-out var(--delay) infinite;
+  }
+  .quiz.win h2 {
+    animation: yay 0.55s ease;
+  }
+  .quiz.win .feedback:before,
+  .quiz.win .feedback:after {
+    content: "⭐";
+    display: inline-block;
+    animation: yay 0.7s ease;
+  }
+  .quiz.win .feedback {
+    text-align: center;
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(2px) rotate(-4deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}
+@keyframes shower {
+  from {
+    transform: translate3d(20px, -20px, 20px);
+  }
+  to {
+    transform: translate3d(-46px, 650px, 20px);
+  }
+}
+@keyframes rise {
+  0% {
+    top: 105%;
+    opacity: 0.1;
+  }
+  40% {
+    transform: translate3d(14px, 0, var(--z));
+    opacity: 0.85;
+  }
+  100% {
+    top: -12%;
+    transform: translate3d(-9px, 0, var(--z));
+    opacity: 0;
+  }
+}
+@keyframes fall {
+  0% {
+    top: -8%;
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+    transform: translateX(27px) rotate(100deg);
+  }
+  70% {
+    transform: translateX(-35px) rotate(220deg);
+  }
+  100% {
+    top: 105%;
+    opacity: 0.1;
+    transform: rotate(310deg);
+  }
+}
+@keyframes shoot {
+  0%,
+  76% {
+    opacity: 0;
+    transform: translate(65px, -50px) rotate(-30deg);
+  }
+  79% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: translate(-175px, 90px) rotate(-30deg);
+  }
+}
+@keyframes yay {
+  50% {
+    transform: scale(1.08) translateY(-5px);
+  }
+}
+.listen-main {
+  background: #fff9ee;
+  color: #744321;
+  border: 1px solid #e4c799;
+  min-height: 51px;
+  box-shadow: 0 3px 0 #e2be84;
+  font-weight: 850;
+}
+.resume {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 10px 18px;
+  background: #ecf6ed;
+  color: var(--green);
+  border-radius: 18px;
+  gap: 13px;
+  text-align: left;
+}
+.resume img {
+  width: 42px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.resume small {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+@media (max-width: 760px) {
+  .listen-main {
+    min-height: 43px;
+    padding-inline: 14px;
+  }
+  .copy .actions {
+    gap: 8px;
+  }
+  .copy .actions .primary {
+    padding: 0 13px;
+  }
+  .resume {
+    padding: 9px;
+    font-size: 0.92rem;
+    gap: 8px;
+  }
+  .resume .ico {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .copy .actions {
+    gap: 6px;
+  }
+  .copy .actions .primary,
+  .listen-main {
+    padding-inline: 11px;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .copy .actions .primary .ico,
+  .listen-main .ico {
+    width: 18px;
+  }
+}
+@media (max-width: 365px) {
+  .copy .actions .primary .ico,
+  .listen-main .ico {
+    display: none;
+  }
+}

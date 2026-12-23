@@ -1,0 +1,22 @@
+{
+  "name": "ke-sach-mam",
+  "private": true,
+  "packageManager": "pnpm@9.12.3",
+  "scripts": {
+    "build": "esbuild src/library.jsx --bundle --minify --define:process.env.NODE_ENV=\\\"production\\\" --outfile=dist/library.js",
+    "dev": "npm run build && node scripts/serve.cjs",
+    "test": "node verify.cjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "firebase:verify": "node verify.cjs"
+  },
+  "dependencies": {
+    "antd": "^5.27.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "prettier": "3.10.3"
+  }
+}

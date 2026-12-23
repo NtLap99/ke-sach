@@ -1,0 +1,7 @@
+node_modules/
+dist/library.js
+dist/art/
+dist/fonts/
+package-lock.json
+pnpm-lock.yaml
+catalog.firebase.json

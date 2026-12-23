@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mầm · Thư viện của bé</title>
+    <meta
+      name="description"
+      content="Đọc truyện dân gian, ngụ ngôn và khám phá khoa học qua tranh cùng bé. Có nguồn tham khảo và ấn bản từ NXB Kim Đồng."
+    />
+    <link rel="icon" href="art/mam.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="library.css" />
+    <link rel="stylesheet" href="paper.css" />
+    <script defer src="catalog.js"></script>
+    <script defer src="start.js"></script>
+    <link rel="stylesheet" href="play.css" />
+    <link rel="stylesheet" href="options.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <link rel="stylesheet" href="rooms.css" />
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <button class="brand" data-nav="home" aria-label="Mầm – Trang chủ">
+          <img src="art/mam.svg" alt="" />Mầm
+        </button>
+        <nav aria-label="Điều hướng chính">
+          <button data-nav="home"><i data-i="compass"></i>Thư viện</button>
+          <button data-nav="shelf"><i data-i="books"></i>Tủ sách của bé</button>
+          <button data-nav="sources"><i data-i="shield"></i>Nguồn sách</button>
+        </nav>
+        <div class="search">
+          <i data-i="search"></i
+          ><input
+            type="search"
+            aria-label="Tìm sách"
+            placeholder="Tìm sách, chủ đề..."
+            id="search"
+            autocomplete="off"
+          />
+        </div>
+        <button
+          id="profile"
+          aria-label="Cài đặt đọc sách"
+          title="Cài đặt đọc sách"
+        >
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="#ffe6ae" />
+            <g fill="#b36135">
+              <circle cx="12" cy="15" r="7" />
+              <circle cx="36" cy="15" r="7" />
+            </g>
+            <g fill="#743820">
+              <circle cx="12" cy="15" r="4" />
+              <circle cx="36" cy="15" r="4" />
+            </g>
+            <ellipse cx="24" cy="25.5" rx="18" ry="16" fill="#d98649" />
+            <ellipse cx="24" cy="31" rx="9.5" ry="7.5" fill="#fff1cd" />
+            <g fill="#482815">
+              <circle cx="17" cy="24" r="1.9" />
+              <circle cx="31" cy="24" r="1.9" />
+              <ellipse cx="24" cy="28.4" rx="3.3" ry="2.3" />
+            </g>
+            <path
+              d="M24 30v2m-4 0q2 3 4 0 2 3 4 0"
+              stroke="#482815"
+              stroke-linecap="round"
+              stroke-width="1.5"
+            />
+            <path
+              d="M12 28h2m20 0h2"
+              stroke="#ffac87"
+              stroke-linecap="round"
+              stroke-width="3"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="root"><p role="status">Đang mở thư viện…</p></div>
+      <section id="sources" hidden></section>
+    </main>
+    <footer class="wrap">
+      <span>Mầm · Thư viện của bé</span
+      ><button data-nav="sources">
+        <i data-i="shield"></i>Nguồn sách và minh họa
+      </button>
+    </footer>
+    <dialog id="reader" aria-label="Đọc sách"></dialog>
+    <dialog id="popup" aria-labelledby="popTitle"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

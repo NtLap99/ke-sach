@@ -1,0 +1,46 @@
+# pnpm
+node_modules/
+.pnpm-store/
+/package-lock.json
+/yarn.lock
+
+# The rest of dist contains hand-written files, fonts and illustrations.
+/dist/library.js
+/dist/*.map
+/coverage/
+
+# Local credentials, Firebase exports and legacy catalog files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+.firebase/
+/firebase-export*/
+/catalog*.json
+/backup-*.json
+/dist/catalog*.json
+/dist/books.js
+/dist/more.js
+/dist/vietnam.js
+/dist/questions.js
+/dist/stories.js
+/dist/additions.js
+
+# Local project metadata, logs and editor files
+/.openai/
+/.codex/
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Artwork notes, previews and recordings kept outside the app
+/minh-hoa*.md
+/trang-chinh*.jpg
+/tranh-*.jpg
+/*.m4a

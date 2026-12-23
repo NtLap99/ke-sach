@@ -1,0 +1,319 @@
+:root {
+  --green: #08765d;
+  --ink: #203c3c;
+  --paper: #fffcf5;
+  --muted: #596d69;
+  --line: #e7e7da;
+}
+body {
+  background:
+    radial-gradient(ellipse 75% 460px at 0 80px, #e6f7ee, transparent),
+    var(--paper);
+  font-weight: 650;
+}
+header {
+  border-color: #e1ece6;
+}
+nav button.active,
+nav button:hover {
+  background: #dcf5eb;
+}
+.brand {
+  letter-spacing: -1px;
+}
+.search {
+  background: #f6f9f6;
+}
+#hero {
+  box-shadow: 0 8px 26px #80531e11;
+}
+.copy h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+.copy .eyebrow {
+  color: #814019;
+  background: #fff7df;
+}
+.symbol {
+  display: inline-flex;
+}
+.actions .ant-btn.primary {
+  font: 850 1.08rem Nunito;
+  height: 50px;
+  padding: 0 24px;
+  border-radius: 28px;
+  box-shadow: 0 4px #055d49;
+}
+#library:first-child {
+  margin-top: 0;
+}
+#categories {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.section-link:nth-child(4) {
+  --bg: #ffedb5;
+  --border: #f6d98b;
+  --fg: #77430a;
+}
+.section-link strong {
+  font-size: clamp(1.15rem, 1.65vw, 1.43rem);
+  line-height: 1.14;
+}
+.section-link small {
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+.section-link {
+  gap: 4%;
+  padding: 10px 4%;
+}
+.section-link img {
+  width: 35%;
+  height: 94px;
+}
+#title,
+.collection h3 {
+  letter-spacing: -0.025em;
+}
+#title {
+  font-size: clamp(1.32rem, 2.5vw, 2.1rem);
+}
+#library .ant-select-selector {
+  font-weight: 800;
+  box-shadow: 0 3px 8px #354f4310;
+}
+#library .ant-select input {
+  box-shadow: none;
+}
+.collection .cover {
+  border-radius: 12px 20px 20px 12px;
+  box-shadow:
+    0 5px 0 #eadfcd,
+    0 10px 18px #69472117;
+}
+.card-title {
+  margin-top: 17px;
+}
+.card-title button {
+  font: 800 1.3rem/1.2 var(--round);
+  letter-spacing: -0.018em;
+}
+.bookname {
+  padding-right: 17%;
+  padding-left: 8%;
+  text-wrap: balance;
+}
+.meta {
+  font-weight: 750;
+}
+.topic-bar {
+  margin-bottom: 20px;
+}
+.game {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 16px 28px;
+  padding: 28px;
+  background: #fff0c7;
+  border: 1px solid #f5df9e;
+  border-radius: 30px;
+  text-align: center;
+  align-items: center;
+}
+.host img {
+  width: min(58%, 158px);
+  margin: 0 auto 10px;
+}
+.host h2 {
+  font: 800 1.95rem/1.12 var(--round);
+  text-wrap: balance;
+  margin-bottom: 16px;
+  color: #713a1b;
+  justify-content: center;
+}
+.host strong {
+  color: #814019;
+}
+.host .ant-progress {
+  display: block;
+  max-width: 190px;
+  margin: 8px auto 0;
+}
+.puzzle {
+  background: #fffefb;
+  border-radius: 22px;
+  padding: 26px 14px;
+  box-shadow: 0 6px #f3dca5;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.puzzle h3 {
+  font: 750 clamp(1.35rem, 2vw, 1.8rem)/1.4 var(--round);
+  white-space: pre-line;
+  margin: 18px auto;
+  text-wrap: balance;
+}
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.answers .ant-btn {
+  height: auto;
+  white-space: normal;
+  min-height: 48px;
+  border-width: 2px;
+  min-width: 115px;
+}
+.puzzle p {
+  min-height: 1.6em;
+  color: var(--green);
+  font-weight: 800;
+  margin: 14px 0 2px;
+}
+.game small {
+  grid-column: 1/-1;
+  color: #6d5128;
+  margin-top: 8px;
+}
+.game a {
+  color: #095f4b;
+  font-weight: 850;
+}
+@media (max-width: 960px) {
+  #categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .section-link {
+    min-height: 100px;
+  }
+  .section-link img {
+    height: 80px;
+  }
+  .game {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  .host img {
+    width: 65px;
+    float: left;
+    margin: 0;
+  }
+  .host h2 {
+    font-size: 1.36rem;
+    margin: 2px 0 3px;
+  }
+  .host .ant-progress {
+    margin: 1px auto;
+  }
+}
+@media (max-width: 600px) {
+  #title {
+    font-size: 1.3rem;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  #title > span {
+    display: none;
+  }
+  #library .heading .ant-select {
+    max-width: 138px;
+    font-size: 0.87rem;
+    flex-shrink: 0;
+  }
+  #categories {
+    gap: 10px;
+  }
+  .section-link {
+    flex-direction: row;
+    text-align: left;
+    padding: 8px;
+    align-items: center;
+    min-height: 96px;
+  }
+  .section-link strong {
+    font-size: 1.03rem;
+    line-height: 1.15;
+  }
+  .section-link img {
+    height: 62px;
+    width: 34%;
+  }
+  .section-link small {
+    font-size: 0.78rem;
+  }
+  .actions .ant-btn.primary {
+    padding: 0 14px;
+    font-size: 0.95rem;
+    height: 42px;
+  }
+  .card-title button {
+    font-size: 1.1rem;
+  }
+  .game {
+    padding: 12px 9px;
+  }
+  .puzzle {
+    padding: 16px 8px;
+    min-height: 305px;
+  }
+  .puzzle h3 {
+    font-size: 1.23rem;
+  }
+  .answers {
+    gap: 7px;
+  }
+  .answers .ant-btn {
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 0.94rem;
+  }
+  .topic-bar {
+    gap: 10px;
+  }
+}
+@media (max-width: 374px) {
+  .section-link {
+    flex-direction: column;
+    text-align: center;
+  }
+  .section-link img {
+    height: 48px;
+  }
+  .section-link span {
+    flex: auto;
+  }
+}
+#toast {
+  width: max-content;
+  max-width: 90vw;
+}
+.game {
+  scroll-margin: 18px;
+}
+@media (max-width: 440px) {
+  .puzzle h3 {
+    font-size: 1.13rem;
+    line-height: 1.5;
+  }
+  .puzzle .ant-btn {
+    font-size: 0.92rem;
+  }
+}
+
+.volume-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 20px;
+}
+.volume-links .pill {
+  color: #252849;
+}
